@@ -2,7 +2,7 @@
 
 An interactive map and timeline of the other humans who lived in ancient China, including Denisovans, late *Homo erectus*, and an unresolved lineage, and of how new evidence from ancient proteins changed what scientists know.
 
-**Live page:** https://gsharpokie.github.io/ancientasian/
+**Live page:** https://gsharpokie.github.io/ancientasia/
 
 ## What students do
 
@@ -20,15 +20,15 @@ I plan to update this page about every six months as new research is published. 
 
 ## Accessibility
 
-The page is built to meet WCAG 2.1 AA. Every map mark is a keyboard-focusable button, the map and chart have a table equivalent, and animations stop for anyone whose device is set to reduce motion. It was checked with automated testing (axe-core) plus keyboard and small-screen checks, but it hasn’t yet been tested by people who use screen readers every day. If something doesn’t work for you, please [open an issue](https://github.com/gsharpokie/ancientasian/issues).
+The page is built to meet WCAG 2.1 AA. Every map mark is a keyboard-focusable button, the map and chart have a table equivalent, and animations stop for anyone whose device is set to reduce motion. It was checked with automated testing (axe-core) plus keyboard and small-screen checks, but it hasn’t yet been tested by people who use screen readers every day. If something doesn’t work for you, please [open an issue](https://github.com/gsharpokie/ancientasia/issues).
 
 ## Corrections
 
-Spot a mistake or something out of date? [Open an issue](https://github.com/gsharpokie/ancientasian/issues) (needs a free GitHub account).
+Spot a mistake or something out of date? [Open an issue](https://github.com/gsharpokie/ancientasia/issues) (needs a free GitHub account).
 
 ## How to cite
 
-Sharp, Gwen. 2026. “Who Else Was Here?” Interactive web page. https://gsharpokie.github.io/ancientasian/
+Sharp, Gwen. 2026. “Who Else Was Here?” Interactive web page. https://gsharpokie.github.io/ancientasia/
 
 ## License
 
