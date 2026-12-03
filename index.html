@@ -127,9 +127,9 @@ legend { font-weight: 600; padding: 0; margin-bottom: .2rem; }
 #map .hltag { font-family: var(--body); font-size: 19px; font-weight: 800; fill: var(--focus); paint-order: stroke; stroke: var(--land); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
 #map .hover-label { font-family: var(--body); font-size: 24px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-width: 6px; stroke-linejoin: round; pointer-events: none; }
 #chart .hover-label { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
-.happened b { font-weight: 700; }
+.happened strong { font-weight: 700; }
 .tally { margin: 0; font-size: .95rem; color: var(--muted); }
-.tally b { color: var(--ink); }
+.tally strong { color: var(--ink); }
 
 /* legend */
 .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .92rem; }
@@ -230,7 +230,7 @@ table.bc tr.full th[scope=row] { box-shadow: inset 5px 0 0 var(--good); padding-
 @media (prefers-color-scheme: dark) { #cave .c-rock { fill: #5b5044; } #cave .c-pass { fill: #1b1713; } #cave .c-dirt { fill: #6b5236; } #cave .c-layer { fill: #a37a40; } }
 @media (prefers-reduced-motion: no-preference) { #tooth { transition: transform .8s ease-in-out; } }
 .caption { margin: 0; max-width: 64ch; min-height: 6.5em; }
-.caption b { display: block; }
+.caption strong { display: block; }
 
 /* legacy */
 .chain { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
@@ -265,16 +265,22 @@ table { border-collapse: collapse; font-size: .9rem; min-width: 36rem; }
 th, td { text-align: left; vertical-align: top; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
 th { font-weight: 700; }
 footer { font-size: .85rem; color: var(--muted); }
+
+/* accessibility helpers */
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 10000; padding: .55rem .9rem; background: #111; color: #fff; border-radius: 6px; font-weight: 600; text-decoration: none; outline: 3px solid #fff; outline-offset: 0; }
+.skip-link:focus { top: .75rem; }
+main:focus { outline: none; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap">
   <header>
     <div class="kicker">By Gwen Sharp · <a href="https://x.com/gsharpokie">@gsharpokie</a> · Updated November 2026</div>
     <h1>Who Else Was Here?</h1>
     <p class="lede">For most of human history, Homo sapiens wasn’t the only kind of human on Earth. Fossils from China show which other human species lived there, and new ways of reading old bones are changing what we know.</p>
   </header>
-  <main class="wrap-main">
+  <main id="main" class="wrap-main" tabindex="-1">
 
   <section class="card" id="predict" aria-labelledby="predQ">
     <p class="then">In 2010, DNA from a finger bone in a Siberian cave revealed a group of humans no one knew existed. They were named Denisovans (duh-NEE-suh-vuhns), after Denisova Cave.</p>
@@ -392,16 +398,16 @@ footer { font-size: .85rem; color: var(--muted); }
     </div>
     <div class="row"><button type="button" class="step" id="dtBack">Previous step</button><button type="button" class="step" id="dtNext">Next step</button><span class="sub" id="dtCount" aria-hidden="true"></span></div>
     <p class="caption" id="dtCap" aria-live="polite"></p>
-    <figure class="sitefig"><a href="img/guangxi-fig1.jpg" target="_blank" rel="noopener"><img src="img/guangxi-fig1.jpg" alt="Map of fossil sites in China, floor plans of the Chuanshandong and Longchuandong caves, and a photo and drawing of the dirt layers at Chuanshandong." loading="lazy"><span class="vh"> (full-size image, opens in a new tab)</span></a><figcaption>The real thing: floor plans of both Guangxi caves (b, c), and a photo (d) and drawing (e) of the layers at Chuanshandong, with red stars where the teeth were found. Figure 1 from Xing et al. 2026, <i>Nature</i> (<a href="https://doi.org/10.1038/s41586-026-11341-6" aria-label="article (Figure 1 from Xing et al. 2026, Nature)">article</a>), shown unaltered under a <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> license. Select the image to see it full size.</figcaption></figure>
+    <figure class="sitefig"><a href="img/guangxi-fig1.jpg" target="_blank" rel="noopener"><img src="img/guangxi-fig1.jpg" alt="Map of fossil sites in China, floor plans of the Chuanshandong and Longchuandong caves, and a photo and drawing of the dirt layers at Chuanshandong." loading="lazy"><span class="vh"> (full-size image, opens in a new tab)</span></a><figcaption>The real thing: floor plans of both Guangxi caves (b, c), and a photo (d) and drawing (e) of the layers at Chuanshandong, with red stars where the teeth were found. Figure 1 from Xing et al. 2026, <cite>Nature</cite> (<a href="https://doi.org/10.1038/s41586-026-11341-6" aria-label="article (Figure 1 from Xing et al. 2026, Nature)">article</a>), shown unaltered under a <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> license. Select the image to see it full size.</figcaption></figure>
   </section>
 
   <section class="card" id="legacy" aria-labelledby="lgHead">
     <h2 id="lgHead">Still in us</h2>
     <p class="sub">Denisovans are gone, but some of their DNA isn’t. When groups of humans met, they sometimes had children together, and some of that DNA was passed down.</p>
     <ol class="chain">
-      <li><b>Homo erectus</b><span>Parts of the Denisovan genome came from a much older human group. A 2026 protein study suggests that group was Homo erectus or its close relatives.</span></li>
-      <li><b>Denisovans</b><span>Denisovans had children with the ancestors of many people living today in Asia, Oceania, and the Americas.</span></li>
-      <li><b>People today</b><span>Some of that DNA is still here, including a few pieces that Denisovans had picked up from older groups.</span></li>
+      <li><strong>Homo erectus</strong><span>Parts of the Denisovan genome came from a much older human group. A 2026 protein study suggests that group was Homo erectus or its close relatives.</span></li>
+      <li><strong>Denisovans</strong><span>Denisovans had children with the ancestors of many people living today in Asia, Oceania, and the Americas.</span></li>
+      <li><strong>People today</strong><span>Some of that DNA is still here, including a few pieces that Denisovans had picked up from older groups.</span></li>
     </ol>
     <div class="legacycards">
       <div class="lcard"><h3>Living at high elevations</h3><p>Tibetans carry a version of a gene called EPAS1 that helps them live high in the mountains, where the air holds less oxygen. That gene variant came from Denisovans or a related group. It seems to have stayed rare for a long time, then spread after people settled the Tibetan Plateau for good, probably after the coldest part of the last ice age, which lasted from about 26,000 to 19,000 years ago. Tibetans don’t carry especially large amounts of Denisovan DNA overall compared with some populations in South Asia and Oceania; this one gene was useful.</p></div>
@@ -412,13 +418,13 @@ footer { font-size: .85rem; color: var(--muted); }
   <details>
     <summary>What this can’t show</summary>
     <ul>
-      <li><b>The whole picture.</b> Fossils are rare. Most finds are a handful of teeth or bone fragments, and one tooth can change the story.</li>
-      <li><b>Exact ages.</b> Many dates are minimums. A date often says a fossil is at least so old. Some, like the jaw from the seabed off Taiwan, can’t be pinned down well at all.</li>
-      <li><b>How groups were related.</b> Proteins hold far less information than DNA. They can match a fossil to a known group, but the same protein variant can turn up in more than one group, and they say little about how groups were related. Some identifications rest on just one to three protein positions.</li>
-      <li><b>How many people lived in a place, or for how long.</b> Each mark on the map stands for one fossil discovery, not a whole population.</li>
-      <li><b>Independent checks on every finding.</b> Most of the protein work comes from one research team, led by Qiaomei Fu in Beijing. Teams in Copenhagen and elsewhere did some of it.</li>
-      <li><b>Anything after November 2026.</b> Several of these studies came out in the last few months, and outside experts are still weighing in.</li>
-      <li><b>Every fossil.</b> Not on the map yet: early Homo sapiens in southern China (their dates are disputed), the Maba skull in Guangdong (suggested to be Neanderthal-related), and the Panxian Dadong teeth in Guizhou (suggested to be Denisovan from their shape).</li>
+      <li><strong>The whole picture.</strong> Fossils are rare. Most finds are a handful of teeth or bone fragments, and one tooth can change the story.</li>
+      <li><strong>Exact ages.</strong> Many dates are minimums. A date often says a fossil is at least so old. Some, like the jaw from the seabed off Taiwan, can’t be pinned down well at all.</li>
+      <li><strong>How groups were related.</strong> Proteins hold far less information than DNA. They can match a fossil to a known group, but the same protein variant can turn up in more than one group, and they say little about how groups were related. Some identifications rest on just one to three protein positions.</li>
+      <li><strong>How many people lived in a place, or for how long.</strong> Each mark on the map stands for one fossil discovery, not a whole population.</li>
+      <li><strong>Independent checks on every finding.</strong> Most of the protein work comes from one research team, led by Qiaomei Fu in Beijing. Teams in Copenhagen and elsewhere did some of it.</li>
+      <li><strong>Anything after November 2026.</strong> Several of these studies came out in the last few months, and outside experts are still weighing in.</li>
+      <li><strong>Every fossil.</strong> Not on the map yet: early Homo sapiens in southern China (their dates are disputed), the Maba skull in Guangdong (suggested to be Neanderthal-related), and the Panxian Dadong teeth in Guizhou (suggested to be Denisovan from their shape).</li>
       <li>Locations are approximate.</li>
     </ul>
   </details>
@@ -661,17 +667,17 @@ const FINDS = [
 ];
 
 const EVENTS = {
-  2009: "<b>Starting point.</b> No one has heard of Denisovans. Fossils that don’t fit Homo erectus or Homo sapiens are argued over based on their shape alone.",
-  2010: "<b>2010:</b> DNA from a finger bone in Siberia’s Denisova Cave reveals a group of humans no one knew existed. They’re named Denisovans.",
-  2013: "<b>2013:</b> Scientists confirm that DNA from a skeleton in Tianyuan Cave, near Beijing, belongs to a Homo sapiens who lived about 40,000 years ago.",
-  2015: "<b>2015:</b> Researchers in Taiwan and Japan describe a jaw, now called Penghu 1, that fishermen dredged up from the seabed off Taiwan. They suggest it could be a new species or a regional group of Homo erectus, but no one can say for sure.",
-  2017: "<b>2017:</b> Researchers describe two large-brained skulls from Xuchang in central China. They don’t fit neatly into any known group.",
-  2019: "<b>2019:</b> Researchers use proteins from a jaw found on the Tibetan Plateau, known as the Xiahe jaw, to identify the first Denisovan fossil outside Siberia. Another team describes a skull from Hualongdong in eastern China.",
-  2021: "<b>2021:</b> Researchers describe a huge, nearly complete skull from Harbin in northeast China. A laborer building a bridge reportedly found it in 1933 and kept it hidden for decades. Based on its shape, they name it a new species, Homo longi.",
-  2022: "<b>2022:</b> A girl’s tooth from a cave in Laos is identified from its shape as probably Denisovan.",
-  2024: "<b>2024:</b> Researchers use proteins to identify a Denisovan rib, between 32,000 and 48,000 years old, from the same Tibetan Plateau cave the 2019 jaw came from. Another team proposes a new species, Homo juluensis, for fossils dug up at Xujiayao in northern China in the 1970s, along with others.",
-  2025: "<b>2025:</b> Researchers use proteins to identify the Penghu jaw (see 2015) as Denisovan in April, and the Harbin skull (see 2021) in June. DNA from the plaque on Harbin’s teeth agrees.",
-  2026: "<b>2026:</b> Researchers read proteins from 400,000-year-old Homo erectus teeth (May). They identify Denisovan fossils at Bianfu Cave in southwest China (September) and at Xujiayao (see 2024) in October. In November, two teams report late Homo erectus in the rainforest of Guangxi, in southern China, and Denisovans plus an unresolved lineage in other Guangxi caves."
+  2009: "<strong>Starting point.</strong> No one has heard of Denisovans. Fossils that don’t fit Homo erectus or Homo sapiens are argued over based on their shape alone.",
+  2010: "<strong>2010:</strong> DNA from a finger bone in Siberia’s Denisova Cave reveals a group of humans no one knew existed. They’re named Denisovans.",
+  2013: "<strong>2013:</strong> Scientists confirm that DNA from a skeleton in Tianyuan Cave, near Beijing, belongs to a Homo sapiens who lived about 40,000 years ago.",
+  2015: "<strong>2015:</strong> Researchers in Taiwan and Japan describe a jaw, now called Penghu 1, that fishermen dredged up from the seabed off Taiwan. They suggest it could be a new species or a regional group of Homo erectus, but no one can say for sure.",
+  2017: "<strong>2017:</strong> Researchers describe two large-brained skulls from Xuchang in central China. They don’t fit neatly into any known group.",
+  2019: "<strong>2019:</strong> Researchers use proteins from a jaw found on the Tibetan Plateau, known as the Xiahe jaw, to identify the first Denisovan fossil outside Siberia. Another team describes a skull from Hualongdong in eastern China.",
+  2021: "<strong>2021:</strong> Researchers describe a huge, nearly complete skull from Harbin in northeast China. A laborer building a bridge reportedly found it in 1933 and kept it hidden for decades. Based on its shape, they name it a new species, Homo longi.",
+  2022: "<strong>2022:</strong> A girl’s tooth from a cave in Laos is identified from its shape as probably Denisovan.",
+  2024: "<strong>2024:</strong> Researchers use proteins to identify a Denisovan rib, between 32,000 and 48,000 years old, from the same Tibetan Plateau cave the 2019 jaw came from. Another team proposes a new species, Homo juluensis, for fossils dug up at Xujiayao in northern China in the 1970s, along with others.",
+  2025: "<strong>2025:</strong> Researchers use proteins to identify the Penghu jaw (see 2015) as Denisovan in April, and the Harbin skull (see 2021) in June. DNA from the plaque on Harbin’s teeth agrees.",
+  2026: "<strong>2026:</strong> Researchers read proteins from 400,000-year-old Homo erectus teeth (May). They identify Denisovan fossils at Bianfu Cave in southwest China (September) and at Xujiayao (see 2024) in October. In November, two teams report late Homo erectus in the rainforest of Guangxi, in southern China, and Denisovans plus an unresolved lineage in other Guangxi caves."
 };
 
 const PRED_ANSWER = 3;
@@ -840,7 +846,7 @@ function drawChart() {
 }
 
 /* ---------- card ---------- */
-const FIGS = {"xujiayao": {"src": "img/xujiayao-fig1.jpg", "alt": "Map of East Asian fossil sites, with photos and 3D reconstructions of Xujiayao skull pieces and a jaw.", "cap": "The Xujiayao skull pieces and jaw, with 3D reconstructions, and a map of related sites. Figure 1 from Xing et al. 2026, <i>Nature</i>", "doi": "https://doi.org/10.1038/s41586-026-11132-z"}, "longchuan": {"src": "img/guangxi-fig2.jpg", "alt": "Photos and 3D scans of four fossil teeth: a molar and premolar from Longchuandong and two premolars from Chuanshandong.", "cap": "Panels a and b are the Longchuandong teeth; c and d are the Chuanshandong teeth, each with a 3D scan of the inner tooth surface. Figure 2 from Xing et al. 2026, <i>Nature</i>", "doi": "https://doi.org/10.1038/s41586-026-11341-6"}, "chuanshan": {"src": "img/guangxi-fig2.jpg", "alt": "Photos and 3D scans of four fossil teeth: a molar and premolar from Longchuandong and two premolars from Chuanshandong.", "cap": "Panels c and d are the Chuanshandong teeth; a and b are the Longchuandong teeth, each with a 3D scan of the inner tooth surface. Figure 2 from Xing et al. 2026, <i>Nature</i>", "doi": "https://doi.org/10.1038/s41586-026-11341-6"}, "bianfu": {"src": "img/bianfu-fig1.jpg", "alt": "Map of Denisovan sites, a cave wall profile, and photos and reconstructions of Bianfu Cave teeth, a forearm bone, and skull pieces.", "cap": "Bianfu Cave’s teeth (c, d), forearm bone (e), and skull pieces (f, g), with a map of Denisovan sites (a) and the cave’s layers (b). Figure 1 from Rao et al. 2026, <i>Nature</i>", "doi": "https://doi.org/10.1038/s41586-026-10976-9"}, "zhoukoudian": {"src": "img/erectus-fig1.jpg", "alt": "Map of Homo erectus sites in China, with site layers and photos of teeth from Zhoukoudian, Sunjiadong, and Hexian.", "cap": "Panel b shows the Zhoukoudian tooth tested for proteins. Panels c and d are teeth from Sunjiadong and Hexian, with a map of <i>Homo erectus</i> sites (a). Figure 1 from Fu et al. 2026, <i>Nature</i>", "doi": "https://doi.org/10.1038/s41586-026-10478-8"}, "hexian": {"src": "img/erectus-fig1.jpg", "alt": "Map of Homo erectus sites in China, with site layers and photos of teeth from Zhoukoudian, Sunjiadong, and Hexian.", "cap": "Panel d shows the Hexian tooth tested for proteins. Panels b and c are teeth from Zhoukoudian and Sunjiadong, with a map of <i>Homo erectus</i> sites (a). Figure 1 from Fu et al. 2026, <i>Nature</i>", "doi": "https://doi.org/10.1038/s41586-026-10478-8"}, "sunjiadong": {"src": "img/erectus-fig1.jpg", "alt": "Map of Homo erectus sites in China, with site layers and photos of teeth from Zhoukoudian, Sunjiadong, and Hexian.", "cap": "Panel c shows the Sunjiadong tooth tested for proteins. Panels b and d are teeth from Zhoukoudian and Hexian, with a map of <i>Homo erectus</i> sites (a). Figure 1 from Fu et al. 2026, <i>Nature</i>", "doi": "https://doi.org/10.1038/s41586-026-10478-8"}, "denisova": {"src": "img/denisova-cave.jpg", "alt": "The entrance to Denisova Cave, a dark opening at the base of a limestone cliff on a wooded hillside, with a wooden staircase leading up to it.", "cap": "The entrance to Denisova Cave in the Altai Mountains of Siberia, photographed in 2008. Photo by Демин Алексей (Aleksei Demin), Wikimedia Commons", "doi": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B0_%D0%B2%D0%B5%D1%81%D1%8C_%D0%9C%D0%B8%D1%80_%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%BE%D0%B2%D0%B0_%D0%BF%D0%B5%D1%89%D0%B5%D1%80%D0%B0._01.jpg", "linkLabel": "source", "use": "resized and used", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/"}, "harbin": {"src": "img/harbin-skull.jpg", "alt": "Front view of the Harbin skull: a large, heavy skull with a thick brow ridge over wide eye sockets and no lower jaw.", "cap": "The Harbin skull, seen from the front. Photo from Fu et al. 2025, <i>Cell</i>, via <a href=\"https://commons.wikimedia.org/wiki/Special:Redirect/page/167969953\">Wikimedia Commons</a>", "doi": "https://doi.org/10.1016/j.cell.2025.05.040", "use": "used", "lic": "CC BY 4.0", "licUrl": "https://creativecommons.org/licenses/by/4.0/"}, "penghu": {"src": "img/penghu-jaw.jpg", "alt": "The Penghu 1 jaw on a clear display stand: one side of a heavy, dark brown lower jaw with four large back teeth still in place.", "cap": "The Penghu 1 jaw on display in Taiwan. Photo by TaichungJohnny, Wikimedia Commons", "doi": "https://commons.wikimedia.org/wiki/Special:Redirect/page/38630339", "linkLabel": "source", "use": "resized and used", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/"}, "laos": {"src": "img/laos-tooth.jpg", "alt": "The chewing surface of the Cobra Cave molar: a pale, unworn tooth crown with deep grooves and wrinkles.", "cap": "The Cobra Cave molar, seen from its chewing surface. Photo from Demeter et al. 2022, <i>Nature Communications</i>", "doi": "https://doi.org/10.1038/s41467-022-29923-z", "use": "used", "lic": "CC BY 4.0", "licUrl": "https://creativecommons.org/licenses/by/4.0/"}};
+const FIGS = {"xujiayao": {"src": "img/xujiayao-fig1.jpg", "alt": "Map of East Asian fossil sites, with photos and 3D reconstructions of Xujiayao skull pieces and a jaw.", "cap": "The Xujiayao skull pieces and jaw, with 3D reconstructions, and a map of related sites. Figure 1 from Xing et al. 2026, <cite>Nature</cite>", "doi": "https://doi.org/10.1038/s41586-026-11132-z"}, "longchuan": {"src": "img/guangxi-fig2.jpg", "alt": "Photos and 3D scans of four fossil teeth: a molar and premolar from Longchuandong and two premolars from Chuanshandong.", "cap": "Panels a and b are the Longchuandong teeth; c and d are the Chuanshandong teeth, each with a 3D scan of the inner tooth surface. Figure 2 from Xing et al. 2026, <cite>Nature</cite>", "doi": "https://doi.org/10.1038/s41586-026-11341-6"}, "chuanshan": {"src": "img/guangxi-fig2.jpg", "alt": "Photos and 3D scans of four fossil teeth: a molar and premolar from Longchuandong and two premolars from Chuanshandong.", "cap": "Panels c and d are the Chuanshandong teeth; a and b are the Longchuandong teeth, each with a 3D scan of the inner tooth surface. Figure 2 from Xing et al. 2026, <cite>Nature</cite>", "doi": "https://doi.org/10.1038/s41586-026-11341-6"}, "bianfu": {"src": "img/bianfu-fig1.jpg", "alt": "Map of Denisovan sites, a cave wall profile, and photos and reconstructions of Bianfu Cave teeth, a forearm bone, and skull pieces.", "cap": "Bianfu Cave’s teeth (c, d), forearm bone (e), and skull pieces (f, g), with a map of Denisovan sites (a) and the cave’s layers (b). Figure 1 from Rao et al. 2026, <cite>Nature</cite>", "doi": "https://doi.org/10.1038/s41586-026-10976-9"}, "zhoukoudian": {"src": "img/erectus-fig1.jpg", "alt": "Map of Homo erectus sites in China, with site layers and photos of teeth from Zhoukoudian, Sunjiadong, and Hexian.", "cap": "Panel b shows the Zhoukoudian tooth tested for proteins. Panels c and d are teeth from Sunjiadong and Hexian, with a map of <em>Homo erectus</em> sites (a). Figure 1 from Fu et al. 2026, <cite>Nature</cite>", "doi": "https://doi.org/10.1038/s41586-026-10478-8"}, "hexian": {"src": "img/erectus-fig1.jpg", "alt": "Map of Homo erectus sites in China, with site layers and photos of teeth from Zhoukoudian, Sunjiadong, and Hexian.", "cap": "Panel d shows the Hexian tooth tested for proteins. Panels b and c are teeth from Zhoukoudian and Sunjiadong, with a map of <em>Homo erectus</em> sites (a). Figure 1 from Fu et al. 2026, <cite>Nature</cite>", "doi": "https://doi.org/10.1038/s41586-026-10478-8"}, "sunjiadong": {"src": "img/erectus-fig1.jpg", "alt": "Map of Homo erectus sites in China, with site layers and photos of teeth from Zhoukoudian, Sunjiadong, and Hexian.", "cap": "Panel c shows the Sunjiadong tooth tested for proteins. Panels b and d are teeth from Zhoukoudian and Hexian, with a map of <em>Homo erectus</em> sites (a). Figure 1 from Fu et al. 2026, <cite>Nature</cite>", "doi": "https://doi.org/10.1038/s41586-026-10478-8"}, "denisova": {"src": "img/denisova-cave.jpg", "alt": "The entrance to Denisova Cave, a dark opening at the base of a limestone cliff on a wooded hillside, with a wooden staircase leading up to it.", "cap": "The entrance to Denisova Cave in the Altai Mountains of Siberia, photographed in 2008. Photo by Демин Алексей (Aleksei Demin), Wikimedia Commons", "doi": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B7%D0%B2%D0%B5%D1%81%D1%82%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B0_%D0%B2%D0%B5%D1%81%D1%8C_%D0%9C%D0%B8%D1%80_%D0%94%D0%B5%D0%BD%D0%B8%D1%81%D0%BE%D0%B2%D0%B0_%D0%BF%D0%B5%D1%89%D0%B5%D1%80%D0%B0._01.jpg", "linkLabel": "source", "use": "resized and used", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/"}, "harbin": {"src": "img/harbin-skull.jpg", "alt": "Front view of the Harbin skull: a large, heavy skull with a thick brow ridge over wide eye sockets and no lower jaw.", "cap": "The Harbin skull, seen from the front. Photo from Fu et al. 2025, <cite>Cell</cite>, via <a href=\"https://commons.wikimedia.org/wiki/Special:Redirect/page/167969953\">Wikimedia Commons</a>", "doi": "https://doi.org/10.1016/j.cell.2025.05.040", "use": "used", "lic": "CC BY 4.0", "licUrl": "https://creativecommons.org/licenses/by/4.0/"}, "penghu": {"src": "img/penghu-jaw.jpg", "alt": "The Penghu 1 jaw on a clear display stand: one side of a heavy, dark brown lower jaw with four large back teeth still in place.", "cap": "The Penghu 1 jaw on display in Taiwan. Photo by TaichungJohnny, Wikimedia Commons", "doi": "https://commons.wikimedia.org/wiki/Special:Redirect/page/38630339", "linkLabel": "source", "use": "resized and used", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/"}, "laos": {"src": "img/laos-tooth.jpg", "alt": "The chewing surface of the Cobra Cave molar: a pale, unworn tooth crown with deep grooves and wrinkles.", "cap": "The Cobra Cave molar, seen from its chewing surface. Photo from Demeter et al. 2022, <cite>Nature Communications</cite>", "doi": "https://doi.org/10.1038/s41467-022-29923-z", "use": "used", "lic": "CC BY 4.0", "licUrl": "https://creativecommons.org/licenses/by/4.0/"}};
 function figHtml(id) {
   const g = FIGS[id]; if (!g) return "";
   const lbl = g.linkLabel || "article", srcTxt = g.cap.replace(/<[^>]+>/g, "").split(/\. (?=Figure|Photo)/).pop();
@@ -905,12 +911,12 @@ function tally() {
   for (const f of FINDS) { const s = visible(f); if (!s) continue; c[s[1]]++; if (s[1] === "denisovan" && s[3] !== "shape") denMol++; }
   const total = c.erectus + c.denisovan + c.unres + c.sapiens;
   if (!total) return "No finds match these settings.";
-  return `Showing <b>${total}</b> finds: <b>${c.denisovan}</b> Denisovan (${denMol} from proteins or DNA), <b>${c.erectus}</b> Homo erectus, <b>${c.unres}</b> debated or unresolved, <b>${c.sapiens}</b> Homo sapiens.`;
+  return `Showing <strong>${total}</strong> finds: <strong>${c.denisovan}</strong> Denisovan (${denMol} from proteins or DNA), <strong>${c.erectus}</strong> Homo erectus, <strong>${c.unres}</strong> debated or unresolved, <strong>${c.sapiens}</strong> Homo sapiens.`;
 }
 function update() {
   $("#yrOut").textContent = state.year; $("#yr").value = state.year;
   $("#yr").setAttribute("aria-valuetext", `${state.year}`);
-  let ev = EVENTS[state.year]; if (!ev) ev = `<b>${state.year}:</b> Nothing new.`;
+  let ev = EVENTS[state.year]; if (!ev) ev = `<strong>${state.year}:</strong> Nothing new.`;
   $("#yrBack").disabled = state.year <= 2009; $("#yrNext").disabled = state.year >= 2026;
   if (state.awaitVerdict && state.year >= 2026) { state.awaitVerdict = false; showVerdict(); }
   const hp = $("#happened"); hp.innerHTML = ev; hp.classList.add("clamp");
@@ -978,11 +984,11 @@ const BCGROUPS = [
 ];
 const MYST = {
   longchuan: { name: "Longchuandong", sub: "Guangxi, at least 104,500 years ago (2 teeth)", v: ["A", "V", "L"],
-    note: "<p><b>Longchuandong</b> matches the Denisovans from Penghu and Bianfu Cave at all three positions. But look at position 273: the same V shows up in 400,000-year-old Homo erectus and in a few people alive today. That’s why the researchers also leaned on the molar’s shape, and why they call it a “Denisovan-affinity” population.</p>" },
+    note: "<p><strong>Longchuandong</strong> matches the Denisovans from Penghu and Bianfu Cave at all three positions. But look at position 273: the same V shows up in 400,000-year-old Homo erectus and in a few people alive today. That’s why the researchers also leaned on the molar’s shape, and why they call it a “Denisovan-affinity” population.</p>" },
   chuanshan: { name: "Chuanshandong", sub: "Guangxi, at least 100,800 years ago", v: ["G", "M", "M"],
-    note: "<p><b>Chuanshandong</b> doesn’t fully match any group. Its G at position 253 has been seen only in East Asian Homo erectus. Its M at position 179 is the old form, shared with Homo antecessor and great apes. Notice that it matches the Baxian and Naxian Homo erectus teeth at both positions they can be compared on. The Chuanshandong study didn’t include those teeth, which were published the week before.</p>" },
+    note: "<p><strong>Chuanshandong</strong> doesn’t fully match any group. Its G at position 253 has been seen only in East Asian Homo erectus. Its M at position 179 is the old form, shared with Homo antecessor and great apes. Notice that it matches the Baxian and Naxian Homo erectus teeth at both positions they can be compared on. The Chuanshandong study didn’t include those teeth, which were published the week before.</p>" },
   pa1796: { name: "Baxian’s ninth tooth (PA1796)", sub: "Guangxi, 184,000 to 324,000 years ago", v: ["A", "M", "-"],
-    note: "<p><b>Baxian’s ninth tooth</b> carries only old, widely shared letters at the positions that could be read. It matches Neanderthals, people today, the Laos tooth, and early Homo erectus alike, so these proteins can’t say what it is. Its shape says it isn’t a typical Homo erectus, which is why it stays unknown.</p>" }
+    note: "<p><strong>Baxian’s ninth tooth</strong> carries only old, widely shared letters at the positions that could be read. It matches Neanderthals, people today, the Laos tooth, and early Homo erectus alike, so these proteins can’t say what it is. Its shape says it isn’t a typical Homo erectus, which is why it stays unknown.</p>" }
 };
 let bcSel = null;
 const ltName = { A: "A, alanine", G: "G, glycine", M: "M, methionine", V: "V, valine", L: "L, leucine", MV: "M or V; individuals differ" };
@@ -1038,7 +1044,7 @@ function drawDating() {
   $("#tooth").setAttribute("transform", `translate(${s.pos[0]},${s.pos[1]}) scale(1.3)`);
   $("#tooth").style.transform = `translate(${s.pos[0]}px,${s.pos[1]}px) scale(1.3)`;
   $("#clockT").classList.toggle("hidden", !s.t); $("#clockD").classList.toggle("hidden", !s.d);
-  $("#dtCap").innerHTML = `<b>${s.when}</b>${s.text}`;
+  $("#dtCap").innerHTML = `<strong>${s.when}</strong>${s.text}`;
   $("#dtCount").textContent = `Step ${dStep + 1} of ${DSTEPS.length}`;
   $("#dtBack").disabled = dStep === 0; $("#dtNext").disabled = dStep === DSTEPS.length - 1;
   italicize($("#dating"));
